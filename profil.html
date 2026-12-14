@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MachaKu - Matcha Premium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .nav-btn{padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:bold;background:white}
+  .nav-btn.aktif{background:#7d9b76;color:white}
+  .kat-btn{padding:6px 14px;border-radius:999px;background:white;font-size:14px;cursor:pointer}
+  .kat-btn.aktif{background:#2f5d2a;color:white}
+  .bintang{cursor:pointer;font-size:28px;color:#ddd}
+  .bintang.on{color:orange}
+</style>
+</head>
+<body class="bg-[#eef3e8] font-sans">
+<div class="flex">
+
+<!-- SIDEBAR -->
+<div class="bg-[#7d9b76] text-white w-[270px] p-5 min-h-screen shrink-0 sticky top-0 h-screen">
+  <center>
+    <img src="logo.jpeg" class="w-[100px] h-[100px] object-cover rounded-full border-4 border-white">
+    <h1 class="text-3xl font-bold mt-2">MachaKu</h1>
+    <p>Matcha Premium</p>
+    <p class="text-sm bg-white/20 py-1 rounded-full mt-2">⭐ 5.0 | Buka 09.00 - 21.00</p>
+  </center>
+  <h3 class="font-bold mt-5">Profile</h3>
+  <p class="text-sm mt-1">Toko matcha premium, pake 100% matcha Jepang. Dibuat fresh tiap hari.</p>
+  <p class="text-sm mt-3 leading-6">📍 Sumedang Kota<br>📸 IG : @machaku.id<br>📞 WA : 0812-3456-7890</p>
+  <button onclick="pindah('keranjang')" class="bg-white text-green-800 px-4 py-2 rounded-full font-bold w-full mt-4">🛒 Lihat Keranjang (<span id="jml2">0</span>) • Rp <span id="total2">0</span></button>
+  <button onclick="pindah('rating')" class="border border-white px-4 py-2 rounded-full font-bold w-full mt-2">⭐ Rating Customer</button>
+</div>
+
+<!-- KONTEN -->
+<div class="flex-1 p-5 max-w-[1100px] mx-auto">
+
+  <div class="flex gap-2 mb-5 flex-wrap">
+    <button id="btn-beranda" onclick="pindah('beranda')" class="nav-btn aktif">Beranda</button>
+    <button id="btn-produk" onclick="pindah('produk')" class="nav-btn">Produk</button>
+    <button id="btn-keranjang" onclick="pindah('keranjang')" class="nav-btn">Keranjang (<span id="jml">0</span>)</button>
+    <button id="btn-rating" onclick="pindah('rating')" class="nav-btn">Rating</button>
+    <button id="btn-profil" onclick="pindah('profil')" class="nav-btn">Profil</button>
+  </div>
+
+  <!-- BERANDA -->
+  <div id="hal-beranda">
+    <div class="bg-[#f5f8ee] rounded-2xl p-6 flex gap-5 shadow">
+      <div class="flex-1">
+        <span class="bg-green-200 text-green-900 text-xs px-3 py-1 rounded-full font-bold">100% MATCHA JEPANG</span>
+        <h2 class="text-4xl font-bold text-green-900 mt-3 leading-tight">Nikmati Matcha Premium<br>Asli Jepang</h2>
+        <p class="mt-3 text-gray-600">Matcha creamy segar dibuat setiap hari dari 100% matcha Jepang asli. Tanpa pewarna & perasa buatan.</p>
+        <p class="mt-2 font-bold">⭐ 5.0 | 2.500+ Terjual | Dibuat Fresh Tiap Hari</p>
+        <div class="flex gap-3 mt-4">
+          <button onclick="pindah('produk')" class="bg-green-600 text-white px-5 py-2 rounded-full font-bold">Pesan Sekarang →</button>
+          <button onclick="pindah('produk')" class="border px-5 py-2 rounded-full bg-white">Lihat Menu</button>
+        </div>
+      </div>
+      <img src="matchajanjijiwa.jpeg" class="w-[300px] h-[220px] rounded-xl object-cover">
+    </div>
+
+    <div class="flex justify-between items-end mt-6"><h3 class="text-2xl font-bold">Pilihan Favorit 🔥</h3><button onclick="pindah('produk')" class="text-green-700 font-bold">Lihat Semua →</button></div>
+    <div id="favorit" class="grid grid-cols-3 gap-4 mt-3"></div>
+
+    <div class="bg-white rounded-2xl p-5 mt-6">
+      <h3 class="font-bold text-lg">Kenapa MachaKu?</h3>
+      <div class="grid grid-cols-3 gap-4 mt-3 text-sm text-center">
+        <div>🍵<br><b>Matcha Asli</b><br>Impor langsung dari Jepang</div>
+        <div>⚡<br><b>Fresh Tiap Hari</b><br>Dibuat pas kamu pesan</div>
+        <div>🚀<br><b>Cepat</b><br>Ready 10-15 menit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUK -->
+  <div id="hal-produk" class="hidden">
+    <h2 class="text-3xl font-bold">Semua Produk</h2>
+    <input oninput="cari(this.value)" placeholder="🔍 Cari matcha, croissant, cake..." class="w-full p-3 rounded-xl border mt-3">
+    <div class="flex gap-2 mt-3">
+      <button onclick="filterKat('semua',this)" class="kat-btn aktif">Semua</button>
+      <button onclick="filterKat('minuman',this)" class="kat-btn">Minuman</button>
+      <button onclick="filterKat('makanan',this)" class="kat-btn">Makanan</button>
+      <button onclick="filterKat('paket',this)" class="kat-btn">Paket Hemat</button>
+    </div>
+    <div id="list-produk" class="grid grid-cols-3 gap-4 mt-4"></div>
+  </div>
+
+  <!-- KERANJANG -->
+  <div id="hal-keranjang" class="hidden">
+    <h2 class="text-3xl font-bold">Keranjang Kamu 🛒</h2>
+    <div id="isi-keranjang" class="bg-white p-4 rounded-xl mt-4">Keranjang masih kosong.</div>
+    <div class="bg-white p-4 rounded-xl mt-3 flex justify-between font-bold text-lg"><span>Total:</span><span>Rp <span id="total">0</span></span></div>
+    <div class="flex gap-3 mt-4">
+      <button onclick="checkout()" class="bg-green-600 text-white px-6 py-3 rounded-full font-bold flex-1">Checkout via WA →</button>
+      <button onclick="kosongkan()" class="border px-5 py-3 rounded-full bg-white">Hapus Semua</button>
+    </div>
+  </div>
+
+  <!-- RATING -->
+  <div id="hal-rating" class="hidden">
+    <h2 class="text-3xl font-bold">Rating Customer ⭐</h2>
+    <div class="bg-white p-5 rounded-xl mt-4">
+      <p class="font-bold">Kasih rating buat MachaKu:</p>
+      <div class="flex gap-1 mt-2"><span class="bintang" onclick="rate(1)">★</span><span class="bintang" onclick="rate(2)">★</span><span class="bintang" onclick="rate(3)">★</span><span class="bintang" onclick="rate(4)">★</span><span class="bintang" onclick="rate(5)">★</span></div>
+      <input id="nama-rating" placeholder="Nama kamu" class="border p-2 rounded-lg w-full mt-3">
+      <textarea id="komentar-rating" placeholder="Gimana rasanya?" class="border p-2 rounded-lg w-full mt-2"></textarea>
+      <button onclick="kirimRating()" class="bg-green-600 text-white px-5 py-2 rounded-full mt-3 font-bold">Kirim Rating</button>
+    </div>
+    <div id="list-rating" class="mt-4 space-y-3"></div>
+  </div>
+
+  <!-- PROFIL -->
+  <div id="hal-profil" class="hidden">
+    <h2 class="text-3xl font-bold">Profil Toko</h2>
+    <div class="bg-green p-5 rounded-xl mt-4 leading-7">
+      <img src="logo.jpeg" class="w-[120px] rounded-full mb-3">
+      <p><b>Nama:</b> MachaKu - Matcha Premium</p>
+      <p><b>Lokasi:</b> Sumedang Kota</p>
+      <p><b>IG:</b> @machaku.id</p>
+      <p><b>WA:</b> 0812-3456-7890</p>
+      <p><b>Jam Buka:</b> 09.00 - 21.00 WIB</p>
+      <p class="mt-2 text-gray-600">Toko matcha premium, pake 100% matcha Jepang. Dibuat fresh tiap hari. Sudah terjual 2500+ cup!</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const PRODUK = [
+  {nama:"Matcha Latte Original", harga:25000, kat:"minuman", img:"kopi hangat.webp", desc:"Creamy, manis pas", fav:1},
+  {nama:"Matcha Latte Brown Sugar", harga:28000, kat:"minuman", img:"matcha straw.webp", desc:"perpaduan matcha yang wangi dan segarnya buah strawberry"},
+  {nama:"Iced Matcha Americano", harga:22000, kat:"minuman", img:"ice cream&coffe matcha.webp", desc:"Seger, pahit matcha ice cream nya pas"},
+  {nama:"Macaron Matcha", harga:25000, kat:"makanan", img:"macaroon.jpeg", desc:"Renyah, lembut di dalam", fav:1},
+  {nama:"Croissant Matcha", harga:30000, kat:"makanan", img:"crooisant.jpeg", desc:"Lumer, wangi matcha", fav:1},
+  {nama:"Matcha Cake", harga:35000, kat:"makanan", img:"cake.jpeg", desc:"Lembut, manis pas"},
+  {nama:"dessert box", harga:18000, kat:"makanan", img:"dessert.jpeg", desc:"lembut, wangi espresso"},
+  {nama:"Paket Hemat makanan &minuman", harga:45000, kat:"paket", img:"paket.jpeg", desc:"rasa teh hijau asli dan gula yang pas dengan cheese cake yang lembut dan creamy"},
+  {nama:"Paket Sultan", harga:50000, kat:"paket", img:"matchajanjijiwa.jpeg", desc:"3 coffe yang akan menemanimu bersantai"},
+];
+let keranjang = {}; // nama -> jumlah
+let katAktif = 'semua', keyword = '', ratingDipilih = 5;
+let ratings = [
+  {nama:"Andi", bintang:5, teks:"Enak banget! Matchanya kerasa asli Jepang."},
+  {nama:"Sari", bintang:4, teks:"Lumayan, agak lama tapi worth it."},
+  {nama:"Budi", bintang:5, teks:"Mantap porsinya! Croissantnya lumer."},
+];
+
+function pindah(nama){
+  ['beranda','produk','keranjang','rating','profil'].forEach(h=>document.getElementById('hal-'+h).classList.add('hidden'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('aktif'));
+  document.getElementById('hal-'+nama).classList.remove('hidden');
+  document.getElementById('btn-'+nama).classList.add('aktif');
+  window.scrollTo(0,0);
+}
+function rupiah(n){return n.toLocaleString('id-ID')}
+function kartu(p){
+  return `<div class="bg-white p-3 rounded-xl shadow text-center">
+    <img src="${p.img}" class="rounded-lg w-full h-[140px] object-cover">
+    <p class="font-bold mt-2">${p.nama}</p><p class="text-sm text-gray-500">${p.desc}</p>
+    <p class="font-bold text-green-700 mt-1">Rp ${rupiah(p.harga)}</p>
+    <button onclick="tambah('${p.nama}')" class="bg-green-600 text-white px-4 py-1.5 rounded-full mt-2 w-full font-bold">+ Keranjang</button></div>`;
+}
+function renderProduk(){
+  const list = PRODUK.filter(p => (katAktif==='semua'||p.kat===katAktif) && p.nama.toLowerCase().includes(keyword));
+  document.getElementById('list-produk').innerHTML = list.length ? list.map(kartu).join('') : '<p class="col-span-3 text-center py-10">Ga ketemu 😢</p>';
+  document.getElementById('favorit').innerHTML = PRODUK.filter(p=>p.fav).map(kartu).join('');
+}
+function filterKat(kat, el){ katAktif=kat; document.querySelectorAll('.kat-btn').forEach(b=>b.classList.remove('aktif')); el.classList.add('aktif'); renderProduk(); }
+function cari(v){ keyword=v.toLowerCase(); renderProduk(); }
+
+function tambah(nama){
+  keranjang[nama]=(keranjang[nama]||0)+1; updateKeranjang();
+  alert(nama+' masuk keranjang!');
+}
+function ubah(nama, delta){
+  keranjang[nama]+=delta; if(keranjang[nama]<=0) delete keranjang[nama]; updateKeranjang();
+}
+function kosongkan(){ keranjang={}; updateKeranjang(); }
+function updateKeranjang(){
+  let totalItem=0, totalHarga=0, html='';
+  for(let nama in keranjang){
+    let p=PRODUK.find(x=>x.nama===nama); let jml=keranjang[nama]; totalItem+=jml; totalHarga+=p.harga*jml;
+    html+=`<div class="flex justify-between items-center py-2 border-b"><div><b>${nama}</b><br><span class="text-sm">Rp ${rupiah(p.harga)} x ${jml}</span></div><div class="flex gap-2 items-center"><button onclick="ubah('${nama}',-1)" class="bg-gray-200 w-7 h-7 rounded-full">-</button><b>${jml}</b><button onclick="ubah('${nama}',1)" class="bg-green-600 text-white w-7 h-7 rounded-full">+</button></div></div>`;
+  }
+  document.getElementById('isi-keranjang').innerHTML = html || 'Keranjang masih kosong.';
+  document.getElementById('jml').innerText=totalItem; document.getElementById('jml2').innerText=totalItem;
+  document.getElementById('total').innerText=rupiah(totalHarga); document.getElementById('total2').innerText=rupiah(totalHarga);
+}
+function checkout(){
+  if(Object.keys(keranjang).length===0) return alert('Keranjang masih kosong!');
+  let pesan='Halo MachaKu, aku mau pesan:%0A';
+  for(let n in keranjang) pesan+=`- ${n} x ${keranjang[n]}%0A`;
+  pesan+=`Total: Rp ${rupiah(document.getElementById('total').innerText.replaceAll('.','')*1 || 0)}`;
+  window.open('https://wa.me/6281234567890?text='+pesan,'_blank');
+}
+function rate(n){ ratingDipilih=n; document.querySelectorAll('.bintang').forEach((b,i)=>b.classList.toggle('on', i<n)); }
+function renderRating(){
+  document.getElementById('list-rating').innerHTML = ratings.map(r=>`<div class="bg-white p-4 rounded-xl"><b>${r.nama}</b> <span class="text-orange-500">${'★'.repeat(r.bintang)}${'☆'.repeat(5-r.bintang)}</span><p class="text-sm mt-1">${r.teks}</p></div>`).join('');
+}
+function kirimRating(){
+  let nama=document.getElementById('nama-rating').value || 'Anonim';
+  let teks=document.getElementById('komentar-rating').value || 'Mantap!';
+  ratings.unshift({nama, bintang:ratingDipilih, teks}); renderRating();
+  document.getElementById('nama-rating').value=''; document.getElementById('komentar-rating').value='';
+  alert('Makasih ratingnya!');
+}
+rate(5); renderProduk(); updateKeranjang(); renderRating();
+</script>
+<!--yang tadinya kaya gini:-->
+<!--<div class ="flex flex-row">-->
+
+  <!--ganti jadi gini:-->
+  <div class="flex flex-col md:flex-row min-h-screen">
+
+    <!--sidebar-->
+    <div class="w-full md:w-1/4 lg:w-72 bg-[#8a9a7b] p-4">
+
+      <!--isi profile matchaku-->
+      </div>
+
+      <!--konten kanan-->
+      <div class="w-full flex-1 p-4">
+      <!--isi nikmati matcha pilihan favorit dll disini-->
+      </div>
+</div>
+</body>
+</html>
